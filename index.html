@@ -3,314 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PISLITA KO!</title>
+  <title>Reward Slot Trigger | valenzonajohnbert-eng.github.io</title>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2329728471618435"
+       crossorigin="anonymous"></script>
+
   <style>
+    :root {
+      --bg: #07090f;
+      --card: #0e1320;
+      --card-2: #131a2b;
+      --text: #f3f6fc;
+      --muted: #9aa6bd;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
     }
 
     body {
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.16), transparent 50%),
+        var(--bg);
+      color: var(--text);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      background: radial-gradient(circle at center, #f4f6f9 0%, #cfd8e3 100%);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    /* Screen Shake Animation */
-    .shake {
-      animation: shake 0.25s cubic-bezier(.36,.07,.19,.97) both;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-6px, 4px); }
-      40% { transform: translate(6px, -4px); }
-      60% { transform: translate(-4px, -2px); }
-      80% { transform: translate(4px, 3px); }
-    }
-
-    /* 3D Button Base Pedestal */
-    .btn-container {
-      position: relative;
-      display: inline-block;
-      padding: 18px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #2b2f36, #16181c);
-      box-shadow:
-        0 20px 35px rgba(0, 0, 0, 0.35),
-        inset 0 3px 6px rgba(255, 255, 255, 0.15),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.6);
-      z-index: 1;
-    }
-
-    /* Main 3D Push Button */
-    .big-3d-btn {
-      position: relative;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      background: radial-gradient(circle at 35% 30%, #ff5c5c 0%, #e60000 55%, #a80000 100%);
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
-      box-shadow:
-        0 18px 0 #7a0000,
-        0 24px 30px rgba(0, 0, 0, 0.45),
-        inset 0 8px 18px rgba(255, 255, 255, 0.45),
-        inset 0 -10px 20px rgba(120, 0, 0, 0.6);
-      transform: translateY(-10px);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Glossy Shine on Top */
-    .big-3d-btn::before {
-      content: "";
-      position: absolute;
-      top: 14px;
-      left: 38px;
-      width: 164px;
-      height: 80px;
-      border-radius: 50%;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-      pointer-events: none;
-    }
-
-    /* Hover State */
-    .big-3d-btn:hover {
-      background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #f00000 55%, #b50000 100%);
-    }
-
-    /* Pressed State */
-    .big-3d-btn:active {
-      transform: translateY(6px);
-      box-shadow:
-        0 2px 0 #7a0000,
-        0 6px 12px rgba(0, 0, 0, 0.45),
-        inset 0 6px 16px rgba(0, 0, 0, 0.35),
-        inset 0 -4px 10px rgba(255, 255, 255, 0.2);
-    }
-
-    /* Retro Pop-up Ads */
-    .ad-popup {
-      position: fixed;
-      width: 280px;
-      background: #c0c0c0;
-      border-top: 2px solid #fff;
-      border-left: 2px solid #fff;
-      border-right: 2px solid #404040;
-      border-bottom: 2px solid #404040;
-      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
-      z-index: 100;
-      animation: popIn 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.3); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .ad-titlebar {
-      background: linear-gradient(90deg, #000080, #1084d0);
-      color: #fff;
-      font-size: 13px;
-      font-weight: bold;
-      padding: 4px 6px;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      cursor: move;
+      padding: 24px 16px;
     }
 
-    .ad-close {
-      background: #c0c0c0;
-      color: #000;
-      border-top: 2px solid #fff;
-      border-left: 2px solid #fff;
-      border-right: 2px solid #404040;
-      border-bottom: 2px solid #404040;
-      font-weight: bold;
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
       font-size: 12px;
-      width: 20px;
-      height: 18px;
-      line-height: 12px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .ad-close:active {
-      border-top: 2px solid #404040;
-      border-left: 2px solid #404040;
-      border-right: 2px solid #fff;
-      border-bottom: 2px solid #fff;
-    }
-
-    .ad-body {
-      padding: 16px 12px;
-      text-align: center;
-      color: #000;
-    }
-
-    .ad-body h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
-    .ad-body p {
-      font-size: 13px;
-      margin-bottom: 12px;
-      line-height: 1.4;
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .ad-btn {
-      background: #ffeb3b;
-      border: 2px solid #000;
-      padding: 6px 14px;
-      font-weight: 900;
-      font-size: 13px;
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .trigger-btn {
+      width: 100%;
+      padding: 16px 22px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border: none;
+      border-radius: 14px;
       cursor: pointer;
-      box-shadow: 2px 2px 0 #000;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .ad-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: none;
+    .trigger-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .trigger-btn:active {
+      transform: scale(0.98);
+    }
+
+    .status {
+      margin-top: 14px;
+      min-height: 22px;
+      font-size: 0.9rem;
+      color: #86efac;
+    }
+
+    .ad-box {
+      display: none;
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .ad-box.visible {
+      display: block;
+    }
+
+    .ad-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: left;
+    }
+
+    .modal h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      margin-top: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
+  <main class="container">
+    <span class="badge">Interactive Ad Slot</span>
+    <h1>Continue to Ad Slot</h1>
+    <p class="subtitle">
+      Press the button below to reveal and request the Google AdSense ad slot on this page.
+    </p>
 
-  <div class="btn-container">
-    <button class="big-3d-btn" id="mainBtn">PISLITA<br>KO!</button>
+    <button id="openAdBtn" class="trigger-btn" type="button">
+      Continue &amp; Load Ad
+    </button>
+
+    <div id="statusText" class="status" aria-live="polite"></div>
+
+    <section id="adSection" class="ad-box" aria-label="Advertisement">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2329728471618435"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </section>
+
+    <p class="note">
+      This page is an interactive entertainment/demo page for site review and does not offer free Robux or monetary rewards.
+    </p>
+  </main>
+
+  <footer>
+    <span>valenzonajohnbert-eng.github.io</span> ·
+    <button id="openPrivacyBtn" class="link-btn" type="button">Privacy Policy</button>
+  </footer>
+
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal">
+      <h2 id="privacyTitle">Privacy Policy</h2>
+      <p>
+        This website uses Google AdSense (Publisher ID: <code>ca-pub-2329728471618435</code>) to serve advertisements.
+        Google and its partners may use cookies or similar technologies to display ads based on visits to this or other websites.
+      </p>
+      <p>
+        You can manage your ad personalization preferences through Google's Ads Settings.
+      </p>
+      <button id="closePrivacyBtn" class="close-btn" type="button">Close</button>
+    </div>
   </div>
 
   <script>
-    const mainBtn = document.getElementById('mainBtn');
-    let zIndexCounter = 100;
+    (function () {
+      const openAdBtn = document.getElementById("openAdBtn");
+      const adSection = document.getElementById("adSection");
+      const statusText = document.getElementById("statusText");
+      const privacyModal = document.getElementById("privacyModal");
+      const openPrivacyBtn = document.getElementById("openPrivacyBtn");
+      const closePrivacyBtn = document.getElementById("closePrivacyBtn");
 
-    const fakeAds = [
-      { title: "CONGRATULATIONS!!!", heading: "DAOG KA UG iPHONE 99!", text: "Ikaw ang 1,000,000th nga mipislit! Kuhaa dayon!", btn: "CLAIM NOW", bg: "#ffeb3b" },
-      { title: "WARNING: SYSTEM ALERT", heading: "UBOS NA IMONG PASENSYA", text: "Palihug pagpahuway sa kay daghan na kaayo ug ads.", btn: "OKAY FINE", bg: "#ff5252" },
-      { title: "HOT DEAL TODAY", heading: "LIBRE UNLI SIOMAI!", text: "Pislita ni para makadawat ug 50 ka piraso nga siomai.", btn: "ORDER NA", bg: "#81c784" },
-      { title: "URGENT MESSAGE", heading: "NAAY CRUSH NIMO!", text: "Click here para mahibal-an kung kinsa siya.", btn: "TAN-AWA", bg: "#f48fb1" },
-      { title: "PC OPTIMIZER 2026", heading: "DOWNLOAD MORE RAM", text: "Hinay imong cellphone/PC? Dugangi ug 128GB RAM!", btn: "DOWNLOAD", bg: "#64b5f6" },
-      { title: "CASH PRIZE", heading: "₱1,000,000.00!", text: "I-claim imong premyo sa dili pa mahuman ang oras!", btn: "KUHAA NA", bg: "#ffd54f" },
-      { title: "SECRET TRICK", heading: "YAMAN SA 3 SECONDS", text: "Ayaw ipanabi sa uban kini nga sekreto.", btn: "OPEN NOW", bg: "#ce93d8" },
-      { title: "FLASH SALE", heading: "99.9% OFF TANAN!", text: "Palit na ug electric fan nga walay elisi!", btn: "SHOP NOW", bg: "#4dd0e1" }
-    ];
+      let adRequested = false;
 
-    // Synthesized pop sound
-    function playPopSound() {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(180 + Math.random() * 250, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.12);
-    }
+      openAdBtn.addEventListener("click", function () {
+        adSection.classList.add("visible");
 
-    // Spawn a single ad popup
-    function spawnAd() {
-      const adData = fakeAds[Math.floor(Math.random() * fakeAds.length)];
-      const ad = document.createElement('div');
-      ad.className = 'ad-popup';
-
-      const maxX = Math.max(0, window.innerWidth - 290);
-      const maxY = Math.max(0, window.innerHeight - 190);
-      ad.style.left = Math.floor(Math.random() * maxX) + 'px';
-      ad.style.top = Math.floor(Math.random() * maxY) + 'px';
-      ad.style.zIndex = ++zIndexCounter;
-
-      ad.innerHTML = `
-        <div class="ad-titlebar">
-          <span>${adData.title}</span>
-          <button class="ad-close" aria-label="Close">X</button>
-        </div>
-        <div class="ad-body" style="background: ${adData.bg};">
-          <h3>${adData.heading}</h3>
-          <p>${adData.text}</p>
-          <button class="ad-btn">${adData.btn}</button>
-        </div>
-      `;
-
-      // Bring to front on click
-      ad.addEventListener('mousedown', () => {
-        ad.style.zIndex = ++zIndexCounter;
+        if (!adRequested) {
+          adRequested = true;
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+            statusText.textContent = "Ad slot revealed and requested from AdSense.";
+          } catch (err) {
+            statusText.textContent = "Ad slot revealed. Ads appear once approved and filled by Google.";
+          }
+        } else {
+          statusText.textContent = "Ad slot is active.";
+        }
       });
 
-      // Close button
-      ad.querySelector('.ad-close').addEventListener('click', (e) => {
-        e.stopPropagation();
-        ad.remove();
+      openPrivacyBtn.addEventListener("click", function () {
+        privacyModal.classList.add("open");
       });
 
-      // Clicking the ad button spawns 2 more ads!
-      ad.querySelector('.ad-btn').addEventListener('click', () => {
-        playPopSound();
-        spawnAd();
-        spawnAd();
+      closePrivacyBtn.addEventListener("click", function () {
+        privacyModal.classList.remove("open");
       });
 
-      // Make draggable
-      const titlebar = ad.querySelector('.ad-titlebar');
-      let isDragging = false, offsetX = 0, offsetY = 0;
-
-      titlebar.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        offsetX = e.clientX - ad.offsetLeft;
-        offsetY = e.clientY - ad.offsetTop;
-        ad.style.zIndex = ++zIndexCounter;
+      privacyModal.addEventListener("click", function (e) {
+        if (e.target === privacyModal) {
+          privacyModal.classList.remove("open");
+        }
       });
-
-      document.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        ad.style.left = (e.clientX - offsetX) + 'px';
-        ad.style.top = (e.clientY - offsetY) + 'px';
-      });
-
-      document.addEventListener('mouseup', () => {
-        isDragging = false;
-      });
-
-      document.body.appendChild(ad);
-    }
-
-    // Main button click triggers shake + sound + burst of ads
-    mainBtn.addEventListener('click', () => {
-      playPopSound();
-
-      // Screen shake
-      document.body.classList.remove('shake');
-      void document.body.offsetWidth;
-      document.body.classList.add('shake');
-
-      // Spawn 5 random ads per click
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => {
-          spawnAd();
-        }, i * 60);
-      }
-    });
+    })();
   </script>
 </body>
 </html>
